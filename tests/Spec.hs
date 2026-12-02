@@ -11,10 +11,11 @@ import Data.ByteString qualified as B
 import Data.Function (on)
 import Data.Proxy
 import Data.Word (Word8)
-import Graphics.Identicon
-import Graphics.Identicon.Primitive
 import Test.Hspec
 import Test.QuickCheck hiding (oneof)
+
+import Graphics.Identicon
+import Graphics.Identicon.Primitive
 
 main :: IO ()
 main = hspec spec

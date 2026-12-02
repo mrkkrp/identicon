@@ -10,10 +10,11 @@ import Data.ByteString (ByteString)
 import Data.ByteString qualified as B
 import Data.Proxy
 import Data.Word (Word8)
-import Graphics.Identicon
-import Graphics.Identicon.Primitive
 import System.Random
 import System.Random.TF.Init
+
+import Graphics.Identicon
+import Graphics.Identicon.Primitive
 
 main :: IO ()
 main =

@@ -30,82 +30,49 @@ flag dev
   default: False
   manual: True
 
+common shared
+  default-language: GHC2021
+  build-depends:
+    base >=4.15 && <5,
+    bytestring >=0.10.6 && <0.13,
+    JuicyPixels >=3.2.6.5 && <4,
+
+  ghc-options: -Wall
+
+  if flag(dev)
+    ghc-options:
+      -Werror
+      -Wredundant-constraints
+      -Wpartial-fields
+      -Wunused-packages
+      -haddock
+      -Winvalid-haddock
+  else
+    ghc-options: -O2
+
 library
+  import: shared
   exposed-modules:
     Graphics.Identicon
     Graphics.Identicon.Primitive
 
-  default-language: GHC2021
-  build-depends:
-    base >=4.15 && <5,
-    bytestring >=0.10.6 && <0.13,
-    JuicyPixels >=3.2.6.5 && <4,
-
-  if flag(dev)
-    ghc-options:
-      -Wall
-      -Werror
-      -Wredundant-constraints
-      -Wpartial-fields
-      -Wunused-packages
-      -haddock
-      -Winvalid-haddock
-  else
-    ghc-options:
-      -O2
-      -Wall
-
 test-suite tests
+  import: shared
   type: exitcode-stdio-1.0
   main-is: Spec.hs
   hs-source-dirs: tests
-  default-language: GHC2021
   build-depends:
-    base >=4.15 && <5,
-    bytestring >=0.10.6 && <0.13,
     hspec >=2 && <3,
     identicon,
-    JuicyPixels >=3.2.6.5 && <4,
     QuickCheck >=2.7 && <3,
 
-  if flag(dev)
-    ghc-options:
-      -Wall
-      -Werror
-      -Wredundant-constraints
-      -Wpartial-fields
-      -Wunused-packages
-      -haddock
-      -Winvalid-haddock
-  else
-    ghc-options:
-      -O2
-      -Wall
-
 benchmark bench
+  import: shared
   type: exitcode-stdio-1.0
   main-is: Main.hs
   hs-source-dirs: bench
-  default-language: GHC2021
   build-depends:
-    base >=4.15 && <5,
-    bytestring >=0.10.6 && <0.13,
     criterion >=0.6.2.1 && <1.7,
     identicon,
-    JuicyPixels >=3.2.6.5 && <4,
     random >=1.1 && <1.4,
     tf-random >=0.4 && <0.6,
-
-  if flag(dev)
-    ghc-options:
-      -Wall
-      -Werror
-      -Wredundant-constraints
-      -Wpartial-fields
-      -Wunused-packages
-      -haddock
-      -Winvalid-haddock
-  else
-    ghc-options:
-      -O2
-      -Wall
